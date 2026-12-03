@@ -1,26 +1,228 @@
 @import "tailwindcss";
 
+/* ──────────────────────────────────────────────────────────────
+   Design tokens.
+   Dark is the default; .light is applied to <html> by the theme
+   provider. Both themes are defined up front so there is never a
+   flash of the wrong palette.
+   ────────────────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #08090b;
+  --bg-elevated: #0d0f13;
+  --bg-sunken: #050608;
+  --surface: rgba(255, 255, 255, 0.025);
+  --surface-hover: rgba(255, 255, 255, 0.05);
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --text: #f2f3f5;
+  --text-muted: #9ba1a9;
+  --text-faint: #8a9099; /* 6.19:1 on --bg — AA for small text */
+  --accent: #4f8bff;
+  --accent-ink: #06070a; /* dark label on the bright accent: 6.21:1 */
+  --accent-soft: rgba(79, 139, 255, 0.14);
+  --accent-line: rgba(79, 139, 255, 0.35);
+  --ok: #34d399;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 48px -24px rgba(0, 0, 0, 0.9);
+  --grid-line: rgba(255, 255, 255, 0.035);
+  color-scheme: dark;
+}
+
+html.light {
+  --bg: #fbfbfa;
+  --bg-elevated: #ffffff;
+  --bg-sunken: #f2f2f0;
+  --surface: rgba(10, 12, 16, 0.02);
+  --surface-hover: rgba(10, 12, 16, 0.045);
+  --line: rgba(10, 12, 16, 0.1);
+  --line-strong: rgba(10, 12, 16, 0.2);
+  --text: #0e1013;
+  --text-muted: #585e67;
+  --text-faint: #656b74; /* 5.19:1 on --bg, 4.97:1 on --surface — AA */
+  --accent: #1a56cf; /* 5.31:1 even on a doubled accent tint — AA */
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(26, 86, 207, 0.055);
+  --accent-line: rgba(26, 86, 207, 0.32);
+  --ok: #047857;
+  --shadow-card: 0 1px 2px rgba(10, 12, 16, 0.05), 0 16px 40px -28px rgba(10, 12, 16, 0.35);
+  --grid-line: rgba(10, 12, 16, 0.04);
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-sunken: var(--bg-sunken);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-ok: var(--ok);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+
+  --shadow-card: var(--shadow-card);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Sticky header clearance for anchor links. */
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Theme transition, suppressed while the user is switching so the swap
+   reads as instant rather than as a slow cross-fade of the whole page. */
+body,
+body * {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.theme-switching body,
+html.theme-switching body * {
+  transition: none !important;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border: 3px solid var(--bg);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-faint);
+}
+
+/* ── Utilities ───────────────────────────────────────────────── */
+
+.u-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.u-rule {
+  background: linear-gradient(90deg, var(--line-strong), transparent);
+  height: 1px;
+}
+
+/* Fine background grid — the only decorative element on the page. */
+.u-grid-bg {
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.u-mask-fade-b {
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+}
+
+.u-mask-fade-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* Balanced headline wrapping, where supported. */
+.u-balance {
+  text-wrap: balance;
+}
+.u-pretty {
+  text-wrap: pretty;
+}
+
+@keyframes u-pulse-ring {
+  0% { transform: scale(0.85); opacity: 0.75; }
+  70% { transform: scale(2.2); opacity: 0; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.u-pulse-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: currentColor;
+  animation: u-pulse-ring 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes u-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.u-marquee {
+  animation: u-marquee 48s linear infinite;
+}
+
+@keyframes u-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.u-skeleton {
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface-hover) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: u-shimmer 1.4s ease-in-out infinite;
+}
+
+/* ── Reduced motion ──────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .u-marquee {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
 }
