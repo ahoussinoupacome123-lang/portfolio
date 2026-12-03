@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Maximize2 } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Maximize2 } from "lucide-react";
 import { GithubIcon as Github } from "@/components/ui/BrandIcons";
 import type { Project } from "@/config/projects";
 import { ease } from "@/lib/motion";
@@ -87,6 +87,19 @@ export function ProjectCard({
             Case study
             <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
           </button>
+          {/* Only rendered for a project that really has a reachable demo. */}
+          {project.demo && (
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noreferrer noopener"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[0.8125rem] font-medium text-accent transition-colors hover:text-ink"
+            >
+              <ExternalLink className="size-3.5" aria-hidden="true" />
+              Live demo
+            </a>
+          )}
           <a
             href={project.repo}
             target="_blank"
