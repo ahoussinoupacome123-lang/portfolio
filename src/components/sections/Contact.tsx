@@ -40,6 +40,23 @@ export function Contact() {
 
               <li>
                 <a
+                  href={`mailto:${contact.schoolEmail}`}
+                  className="group flex items-center gap-3.5 bg-bg px-5 py-4 transition-colors hover:bg-surface"
+                >
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-line bg-surface text-faint transition-colors group-hover:border-[var(--accent-line)] group-hover:text-accent">
+                    <Mail className="size-4" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-faint">
+                      School email
+                    </span>
+                    <span className="block truncate text-[0.875rem] text-ink">{contact.schoolEmail}</span>
+                  </span>
+                </a>
+              </li>
+
+              <li>
+                <a
                   href={contact.github}
                   target="_blank"
                   rel="noreferrer noopener"

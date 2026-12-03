@@ -67,6 +67,8 @@ export const interests = [
 /** Contact details. Only verified, owner-approved details appear here. */
 export const contact = {
   email: "ahoussinoupacome123@gmail.com",
+  /** EPITECH student address; shown alongside the personal one. */
+  schoolEmail: "pacome.ahoussinou@epitech.eu",
   github: "https://github.com/ahoussinoupacome123-lang",
   githubHandle: "ahoussinoupacome123-lang",
   /** Taken from the owner's own CV. */

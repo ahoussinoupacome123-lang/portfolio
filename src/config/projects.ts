@@ -199,6 +199,8 @@ export const projects: Project[] = [
     disclosure:
       "Built solo for the Figma-to-Code Challenge, Edition 4. The centre data is illustrative demonstration data, as the brief specified, and the site carries a medical disclaimer. The map tiles are blank in the directory screenshot only because this capture environment blocks OpenStreetMap — the markers and the map itself are live.",
     repo: "https://github.com/ahoussinoupacome123-lang/FIGMA_TO_CODE_CHALLENGE",
+    /** Verified reachable: HTTP 200, serves the real HemoLink app. */
+    demo: "https://figma-to-code-challenge-web.vercel.app/",
     cover: `${H}/hero.webp`,
     accent: "#FB7185",
     shots: [
