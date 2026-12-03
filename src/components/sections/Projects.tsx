@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { Camera } from "lucide-react";
-import { projectCategories, projects, type Project, type ProjectCategory } from "@/config/projects";
+import { alsoBuilt, projectCategories, projects, type Project, type ProjectCategory } from "@/config/projects";
 import { ease } from "@/lib/motion";
 import { Section } from "@/components/ui/Section";
 import { ProjectCard } from "@/components/projects/ProjectCard";
@@ -86,6 +86,25 @@ export function Projects() {
           No projects in this category yet.
         </p>
       )}
+
+      {/* Breadth, without pretending each of these is a case study. */}
+      <div className="mt-10 rounded-2xl border border-line bg-surface p-6">
+        <p className="u-eyebrow">Also built</p>
+        <p className="mt-2.5 max-w-3xl text-[0.8125rem] leading-relaxed text-muted">
+          School and personal projects listed on my CV. They aren&apos;t written up here — the three above are the
+          ones I can talk about in depth.
+        </p>
+        <ul className="mt-4 flex flex-wrap gap-1.5">
+          {alsoBuilt.map((item) => (
+            <li
+              key={item}
+              className="rounded-md border border-line bg-bg px-2.5 py-1.5 font-mono text-[0.6875rem] text-muted"
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
 
       <ProjectModal project={open} onClose={() => setOpen(null)} />
     </Section>

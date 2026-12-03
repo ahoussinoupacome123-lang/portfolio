@@ -221,3 +221,17 @@ export const projectCategories: ("All" | ProjectCategory)[] = [
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
+
+/**
+ * Other work listed on the CV. Named only — no descriptions are invented and
+ * no links are given, because these were not inspected for this portfolio.
+ */
+export const alsoBuilt = [
+  "R-Type — networked multiplayer game (C++17, UDP, ECS)",
+  "Zappy — client/server network and concurrency project (C, C++)",
+  "Raytracer — 3D rendering engine in C",
+  "My Torch — a neural network written from scratch",
+  "AI website generator (FastAPI, Docker)",
+  "Loopwell — desktop audio application",
+  "My_Radar", "My_TOP", "My_LS", "EPYTODO",
+] as const;

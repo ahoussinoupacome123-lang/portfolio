@@ -1,4 +1,4 @@
-import { Users } from "lucide-react";
+import { GraduationCap, Users } from "lucide-react";
 import { experiences } from "@/config/experience";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
@@ -11,7 +11,7 @@ export function Experience() {
       index="04"
       eyebrow="Experience & Leadership"
       title="Responsibility I've actually held."
-      lead="No invented job history. What I can point to is a leadership role I hold at school, and what it has taught me about getting a group of people to finish something."
+      lead="Not a career history — I'm still a student. What I can point to is a leadership role I hold at school and two teaching posts in Ghana, which are the reason I can explain technical work to people who don't write code."
     >
       <div className="space-y-6">
         {experiences.map((x, i) => (
@@ -22,7 +22,11 @@ export function Experience() {
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="flex items-start gap-4">
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-bg-elevated text-accent">
-                    <Users className="size-[1.1rem]" aria-hidden="true" />
+                    {x.kind === "Leadership" ? (
+                      <Users className="size-[1.1rem]" aria-hidden="true" />
+                    ) : (
+                      <GraduationCap className="size-[1.1rem]" aria-hidden="true" />
+                    )}
                   </span>
                   <div>
                     <h3 className="text-[1.0625rem] font-semibold tracking-tight">

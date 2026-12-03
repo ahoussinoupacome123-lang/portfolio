@@ -17,7 +17,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Programming Languages",
     icon: Code2,
     hint: "Systems fundamentals through to typed application code",
-    items: ["C", "C++", "JavaScript", "TypeScript", "HTML", "CSS"],
+    items: ["C", "C++", "Python", "JavaScript", "TypeScript", "HTML", "CSS"],
   },
   {
     title: "Frontend Development",
@@ -41,7 +41,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Tools & Technologies",
     icon: Wrench,
     hint: "The daily workflow around the code",
-    items: ["Git", "GitHub", "Linux", "Docker", "Make", "VS Code"],
+    items: ["Git", "GitHub", "Linux", "Docker", "Make", "CMake", "Valgrind", "VS Code"],
   },
   {
     title: "Areas of Interest",

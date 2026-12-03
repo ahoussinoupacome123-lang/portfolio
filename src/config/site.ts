@@ -69,12 +69,9 @@ export const contact = {
   email: "ahoussinoupacome123@gmail.com",
   github: "https://github.com/ahoussinoupacome123-lang",
   githubHandle: "ahoussinoupacome123-lang",
-  /**
-   * Not yet supplied. Leave as an empty string and the UI shows a clearly
-   * marked "not linked yet" state instead of a broken link.
-   * Paste the full profile URL here to activate it everywhere at once.
-   */
-  linkedin: "",
+  /** Taken from the owner's own CV. */
+  linkedin: "https://www.linkedin.com/in/ahoussinou-pacome-182313333",
+  linkedinHandle: "ahoussinou-pacome-182313333",
   location: "Cotonou, Benin",
 } as const;
 
@@ -87,7 +84,8 @@ export const contact = {
  * "Request CV by email" action instead of linking to a 404.
  */
 export const cv = {
-  file: "Ahoussinou-Pacome-CV.pdf",
+  /** The original CV from the owner's GitHub repository, filename preserved. */
+  file: "pacome-ahoussinou-cv.pdf",
   get path() {
     return `/documents/${this.file}`;
   },

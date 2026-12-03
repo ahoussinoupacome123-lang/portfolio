@@ -1,5 +1,5 @@
-import { GraduationCap, MapPin } from "lucide-react";
-import { education } from "@/config/experience";
+import { Award, GraduationCap, MapPin } from "lucide-react";
+import { certificates, education } from "@/config/experience";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { Tag } from "@/components/ui/Tag";
@@ -32,6 +32,7 @@ export function EducationSection() {
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <Tag tone="accent">{e.status}</Tag>
+                  <Tag>{e.period}</Tag>
                 </div>
               </div>
 
@@ -52,6 +53,26 @@ export function EducationSection() {
           </Reveal>
         ))}
       </ol>
+
+      {/* Certificates — exactly as listed on the CV, nothing added. */}
+      <Reveal delay={1}>
+        <div className="mt-10 rounded-2xl border border-line bg-surface p-6 sm:p-7">
+          <p className="u-eyebrow flex items-center gap-2">
+            <Award className="size-3.5" aria-hidden="true" />
+            Certificates
+          </p>
+          <ul className="mt-5 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3">
+            {certificates.map((c) => (
+              <li key={c.title} className="flex h-full flex-col bg-bg-elevated p-4">
+                <p className="text-[0.875rem] font-medium leading-snug text-ink">{c.title}</p>
+                <p className="mt-auto pt-3 font-mono text-[0.6875rem] text-faint">
+                  {c.issuer} · {c.year}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Reveal>
     </Section>
   );
 }
