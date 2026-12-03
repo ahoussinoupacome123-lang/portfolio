@@ -7,7 +7,7 @@ name: Deploy portfolio to GitHub Pages
 
 on:
   push:
-    branches: [site-v2]
+    branches: [main, site-v2]
   workflow_dispatch:
 
 permissions:
