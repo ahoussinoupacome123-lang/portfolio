@@ -78,11 +78,11 @@ export function ProjectCard({
           )}
         </ul>
 
-        <div className="mt-6 flex items-center gap-2 border-t border-line pt-4">
+        <div className="mt-6 flex items-center gap-1 border-t border-line pt-4">
           <button
             type="button"
             onClick={onOpen}
-            className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3.5 py-2 text-[0.8125rem] font-medium text-ink transition-colors hover:bg-surface-hover"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-surface px-3.5 py-2 text-[0.8125rem] font-medium text-ink transition-colors hover:bg-surface-hover"
           >
             Case study
             <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -94,7 +94,7 @@ export function ProjectCard({
               target="_blank"
               rel="noreferrer noopener"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[0.8125rem] font-medium text-accent transition-colors hover:text-ink"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-[0.8125rem] font-medium text-accent transition-colors hover:text-ink"
             >
               <ExternalLink className="size-3.5" aria-hidden="true" />
               Live demo
@@ -105,7 +105,7 @@ export function ProjectCard({
             target="_blank"
             rel="noreferrer noopener"
             onClick={(e) => e.stopPropagation()}
-            className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[0.8125rem] text-muted transition-colors hover:text-ink"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-[0.8125rem] text-muted transition-colors hover:text-ink"
           >
             <Github className="size-3.5" aria-hidden="true" />
             Code
