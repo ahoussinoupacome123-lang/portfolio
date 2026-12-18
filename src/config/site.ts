@@ -85,17 +85,34 @@ export const contact = {
  * While the file is absent every "Download CV" control degrades honestly into a
  * "Request CV by email" action instead of linking to a 404.
  */
-export const cv = {
-  /** The original CV from the owner's GitHub repository, filename preserved. */
-  file: "pacome-ahoussinou-cv.pdf",
-  get path() {
-    return `/documents/${this.file}`;
+export type CvLang = "en" | "fr";
+
+/**
+ * The two CV documents. Each is rendered from its own source in the repo root
+ * (cv-source.html, cv-source-fr.html) and dropped into public/documents/.
+ */
+export const cvDocs = {
+  en: {
+    file: "pacome-ahoussinou-cv.pdf",
+    label: "English",
+    short: "EN",
+    /** Used for the download control's wording in that language. */
+    action: "Download CV",
   },
-  /** Keeps the saved filename in step with the published file automatically. */
-  get downloadName() {
-    return this.file;
+  fr: {
+    file: "pacome-ahoussinou-cv-fr.pdf",
+    label: "Français",
+    short: "FR",
+    action: "Télécharger le CV",
   },
 } as const;
+
+export function cvPath(lang: CvLang): string {
+  return `/documents/${cvDocs[lang].file}`;
+}
+
+/** The default document, used wherever only one control is shown. */
+export const cv = cvDocs.en;
 
 export const navItems = [
   { id: "home", label: "Home" },

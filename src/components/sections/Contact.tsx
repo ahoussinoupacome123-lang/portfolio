@@ -4,7 +4,7 @@ import { mailtoLinks } from "@/lib/mailto";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { ContactForm } from "@/components/sections/ContactForm";
-import { CvButton } from "@/components/ui/CvButton";
+import { CvButtonGroup } from "@/components/ui/CvButton";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
 
 export function Contact() {
@@ -124,7 +124,7 @@ export function Contact() {
               <p className="text-[0.875rem] leading-relaxed text-muted">
                 Prefer to read first? Take the CV — it&apos;s the short version of everything on this page.
               </p>
-              <CvButton variant="secondary" size="sm" className="mt-4 w-full" />
+              <CvButtonGroup variant="secondary" size="sm" stack className="mt-4" />
             </div>
           </div>
         </Reveal>

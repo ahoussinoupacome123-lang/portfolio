@@ -1,20 +1,24 @@
 import fs from "node:fs";
 import path from "node:path";
-import { cv } from "@/config/site";
+import { cvDocs, type CvLang } from "@/config/site";
+
+export type CvAvailability = Record<CvLang, boolean>;
 
 /**
- * Server-only check, evaluated at build time.
+ * Server-only check, evaluated at build time, for each language's PDF.
  *
- * Drop the real PDF at `public/documents/<cv.file>` and the next build turns
- * every "Download CV" control into a genuine download. While the file is
- * absent the UI degrades to an honest "Request CV by email" action rather
- * than linking to a 404 — nothing fake is ever generated.
+ * Drop a real PDF at `public/documents/<file>` and the next build turns that
+ * language's "Download CV" control into a genuine download. While a file is
+ * absent its control degrades to an honest "Request CV by email" action
+ * rather than linking to a 404 — nothing fake is ever generated.
  */
-export function isCvAvailable(): boolean {
-  try {
-    const target = path.join(process.cwd(), "public", "documents", cv.file);
-    return fs.statSync(target).isFile();
-  } catch {
-    return false;
-  }
+export function cvAvailability(): CvAvailability {
+  const exists = (file: string) => {
+    try {
+      return fs.statSync(path.join(process.cwd(), "public", "documents", file)).isFile();
+    } catch {
+      return false;
+    }
+  };
+  return { en: exists(cvDocs.en.file), fr: exists(cvDocs.fr.file) };
 }

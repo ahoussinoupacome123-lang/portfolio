@@ -22,7 +22,7 @@ const CODE: { t: string; c?: string }[][] = [
   [{ t: "const", c: "kw" }, { t: " engineer " }, { t: "=", c: "op" }, { t: " {" }],
   [{ t: "  name" }, { t: ":", c: "op" }, { t: ' "Ahoussinou Pacome"', c: "str" }, { t: "," }],
   [{ t: "  focus" }, { t: ":", c: "op" }, { t: " [" }, { t: '"web"', c: "str" }, { t: ", " }, { t: '"ai"', c: "str" }, { t: "]," }],
-  [{ t: "  status" }, { t: ":", c: "op" }, { t: ' "open to internships"', c: "str" }, { t: "," }],
+  [{ t: "  status" }, { t: ":", c: "op" }, { t: ' "open to junior roles"', c: "str" }, { t: "," }],
   [{ t: "};" }],
 ];
 

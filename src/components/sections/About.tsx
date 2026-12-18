@@ -3,7 +3,7 @@ import { interests, profile } from "@/config/site";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { Tag } from "@/components/ui/Tag";
-import { CvButton } from "@/components/ui/CvButton";
+import { CvButtonGroup } from "@/components/ui/CvButton";
 
 const paragraphs = [
   "I'm in my third year of Computer Science at EPITECH Benin, in Cotonou. EPITECH teaches by making you build: most of what I know comes from shipping projects on a deadline, breaking them, and being told honestly where they fall short. That suits how I learn.",
@@ -87,7 +87,7 @@ export function About() {
             </dl>
 
             <div className="mt-6 border-t border-line pt-5">
-              <CvButton variant="secondary" size="sm" className="w-full" />
+              <CvButtonGroup variant="secondary" size="sm" stack />
             </div>
           </aside>
         </Reveal>

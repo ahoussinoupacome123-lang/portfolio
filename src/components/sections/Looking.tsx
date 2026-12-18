@@ -4,7 +4,7 @@ import { mailtoLinks } from "@/lib/mailto";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
-import { CvButton } from "@/components/ui/CvButton";
+import { CvButtonGroup } from "@/components/ui/CvButton";
 
 export function Looking() {
   return (
@@ -55,7 +55,7 @@ export function Looking() {
                 Request an Interview
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </ButtonLink>
-              <CvButton variant="secondary" size="sm" className="w-full" />
+              <CvButtonGroup variant="secondary" size="sm" stack />
             </div>
           </div>
         </Reveal>

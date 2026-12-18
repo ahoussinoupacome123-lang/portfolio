@@ -4,7 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 
 import { site } from "@/config/site";
-import { isCvAvailable } from "@/lib/cv";
+import { cvAvailability } from "@/lib/cv";
 import { withBase } from "@/lib/base-path";
 import { ThemeProvider, themeInitScript } from "@/components/providers/ThemeProvider";
 import { CvProvider } from "@/components/providers/CvProvider";
@@ -83,7 +83,7 @@ const personJsonLd = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const cvAvailable = isCvAvailable();
+  const cvAvailable = cvAvailability();
 
   return (
     <html lang={site.locale} suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable}`}>

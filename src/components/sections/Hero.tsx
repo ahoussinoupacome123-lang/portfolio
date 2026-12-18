@@ -7,7 +7,7 @@ import { contact, positioning, site } from "@/config/site";
 import { ease, fadeUp, riseWord } from "@/lib/motion";
 import { mailtoLinks } from "@/lib/mailto";
 import { ButtonLink } from "@/components/ui/Button";
-import { CvButton } from "@/components/ui/CvButton";
+import { CvButtonGroup } from "@/components/ui/CvButton";
 import { HeroVisual } from "@/components/sections/HeroVisual";
 
 const line1 = ["Building", "thoughtful", "software."];
@@ -96,7 +96,7 @@ export function Hero() {
               Explore My Projects
               <ArrowDown className="size-4 transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" />
             </ButtonLink>
-            <CvButton variant="secondary" label="Download My CV" />
+            <CvButtonGroup variant="secondary" label="Download My CV" />
             <ButtonLink href={mailtoLinks.hello} variant="ghost">
               Let&apos;s Talk
               <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />

@@ -139,6 +139,9 @@ breaks:
 | `certificate-*.jpg` | `/portfolio/legacy/` |
 | `pacome-ahoussinou-cv.pdf` | `/portfolio/pacome-ahoussinou-cv.pdf` (root, unchanged) |
 
-`cv-source.html` is the source of the CV PDF. Re-render it with Playwright
-(`page.pdf`, A4, print backgrounds on) and copy the result to
-`public/documents/pacome-ahoussinou-cv.pdf`.
+`cv-source.html` and `cv-source-fr.html` are the sources of the two CV PDFs
+(English and French). Re-render it with Playwright
+(`page.pdf`, A4, print backgrounds on) and copy the results to
+`public/documents/pacome-ahoussinou-cv.pdf` and
+`public/documents/pacome-ahoussinou-cv-fr.pdf`. Each language's download control only
+appears once its PDF is actually present.
