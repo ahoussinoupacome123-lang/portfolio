@@ -64,9 +64,10 @@ jobs:
           git fetch origin gh-pages --depth 1
           git worktree add /tmp/published origin/gh-pages
           if [ -d /tmp/published/legacy ]; then cp -r /tmp/published/legacy out/legacy; fi
-          if [ -f /tmp/published/pacome-ahoussinou-cv.pdf ]; then
-            cp /tmp/published/pacome-ahoussinou-cv.pdf out/pacome-ahoussinou-cv.pdf
-          fi
+          # The old site linked the CV from the site root. Keep that URL working,
+          # but serve the CURRENT document there -- carrying the old file forward
+          # left stale claims published at a URL recruiters may still hold.
+          cp public/documents/pacome-ahoussinou-cv.pdf out/pacome-ahoussinou-cv.pdf
 
       - name: Publish to gh-pages
         env:
