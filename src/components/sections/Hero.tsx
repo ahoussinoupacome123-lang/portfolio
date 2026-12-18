@@ -46,8 +46,15 @@ export function Hero() {
             <span className="text-[0.8125rem] text-muted">{site.availability}</span>
           </motion.div>
 
-          <h1 id="hero-title" className="mt-7 max-w-[15ch] text-[clamp(2.05rem,5vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
-            <span className="sr-only">{site.headline}</span>
+          {/* The animated words carry the heading visually and are aria-hidden, so the
+              accessible name comes from aria-label. Using a label rather than a second
+              sr-only copy keeps the headline from appearing twice to anything reading
+              the raw text, such as an ATS or a link preview. */}
+          <h1
+            id="hero-title"
+            aria-label={site.headline}
+            className="mt-7 max-w-[15ch] text-[clamp(2.05rem,5vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.035em]"
+          >
             {[line1, line2].map((line, li) => (
               <span key={li} className="block overflow-hidden pb-[0.08em]">
                 {line.map((word, wi) => (
@@ -138,8 +145,15 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 border-t border-line py-3">
         <div className="u-mask-fade-x flex overflow-hidden">
           <div className="u-marquee flex shrink-0 items-center gap-8 pr-8">
+            {/* The marquee needs four copies to scroll seamlessly, but only the first
+                is readable: the rest are aria-hidden so each role is read once, not
+                four times, by screen readers and by anything extracting page text. */}
             {[...positioning, ...positioning, ...positioning, ...positioning].map((p, i) => (
-              <span key={i} className="flex shrink-0 items-center gap-8 font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-faint">
+              <span
+                key={i}
+                aria-hidden={i >= positioning.length ? true : undefined}
+                className="flex shrink-0 items-center gap-8 font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-faint"
+              >
                 {p}
                 <span className="size-1 rounded-full bg-[var(--line-strong)]" aria-hidden="true" />
               </span>
