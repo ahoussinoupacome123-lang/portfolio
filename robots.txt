@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://ahoussinoupacome123-lang.github.io/portfolio/sitemap.xml
