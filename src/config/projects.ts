@@ -48,6 +48,63 @@ const H = "/projects/hemolink";
 
 export const projects: Project[] = [
   {
+    slug: "hemolink",
+    name: "HemoLink",
+    tagline: "Turning a first-time blood donor's three questions into three certainties.",
+    year: "2026",
+    categories: ["Web Development"],
+    summary:
+      "A reference landing experience for blood donation in Benin, built for the Figma-to-Code Challenge. It is designed so that a visitor who has never given blood leaves knowing whether they are eligible, where to go, and exactly what the experience will be like.",
+    problem:
+      "Most people who would be willing to donate blood never do, because the three things standing in the way — am I allowed, where do I go, what actually happens to me — are scattered, vague or intimidating. The brief was to remove all three doubts on a single page.",
+    solution:
+      "A single-page Next.js application structured as an emotional funnel that turns pragmatic: why it matters, who can donate, an interactive eligibility simulator, a step-by-step walkthrough of the donation itself, a searchable centre directory with an interactive map, live-styled blood reserves and a filterable FAQ. No backend — all data is local and static, as the brief required.",
+    features: [
+      { title: "Eligibility simulator", detail: "Five fields, Benin donation rules (18–65, ≥50 kg, 3 months for men / 4 for women), with three distinct result states." },
+      { title: "Cross-field validation", detail: "Age is checked against birth year with a contextual message, and every numeric field rejects non-numeric input on keypress, change and paste." },
+      { title: "Centre directory + map", detail: "Ten CNTS centres across Benin, list/map/split views, text search, city and donation-type filters, Leaflet markers with geolocation and a Benin fallback." },
+      { title: "Blood reserves", detail: "Eight blood groups with animated fill bars, a four-level colour code and an automatic banner when a group is critical." },
+      { title: "Filterable FAQ", detail: "Twelve questions across five categories with an animated accordion." },
+      { title: "Accessibility", detail: "Semantic landmarks, ARIA roles, full keyboard navigation, visible focus rings and WCAG AA contrast." },
+    ],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Framer Motion", "Leaflet", "Lucide React", "Vitest", "Playwright", "axe-core"],
+    contribution: {
+      role: "Sole author",
+      commits: "67 of 67 commits (100%)",
+      points: [
+        "Designed and built every section, the design system and the component architecture from the Figma brief, in eight days.",
+        "Wrote the eligibility rules as a pure, unit-tested function kept entirely separate from the form UI.",
+        "Set up the quality gate: Vitest unit tests, Playwright smoke and axe-core accessibility tests, a Lighthouse budget and a GitHub Actions CI workflow.",
+      ],
+    },
+    learned: [
+      "Merging two sections because they are one continuous experience for the user, rather than keeping them apart because the brief listed them separately.",
+      "Defensive input handling is a design problem as much as a validation problem — the best error message explains the inconsistency back to the user in their own numbers.",
+      "Keeping pure domain logic out of components makes the interesting part trivially testable.",
+    ],
+    metrics: [
+      { label: "Production build", value: "Passing", note: "verified locally" },
+      { label: "Centres mapped", value: "10 across Benin" },
+      { label: "Backend services", value: "None required" },
+    ],
+    disclosure:
+      "Built solo for the Figma-to-Code Challenge, Edition 4. The centre data is illustrative demonstration data, as the brief specified, and the site carries a medical disclaimer. The map tiles are blank in the directory screenshot only because this capture environment blocks OpenStreetMap — the markers and the map itself are live.",
+    repo: "https://github.com/ahoussinoupacome123-lang/FIGMA_TO_CODE_CHALLENGE",
+    /** Verified reachable: HTTP 200, serves the real HemoLink app. */
+    demo: "https://figma-to-code-challenge-web.vercel.app/",
+    cover: `${H}/hero.webp`,
+    accent: "#FB7185",
+    shots: [
+      { src: `${H}/hero.webp`, alt: "HemoLink hero reading 'Chaque Goutte Compte'", caption: "Hero — a live urgency indicator and the two things a visitor actually needs to do.", width: 1600, height: 1000, authentic: true },
+      { src: `${H}/eligibility.webp`, alt: "Eligibility simulator filled in and returning an eligible result", caption: "The eligibility simulator, filled in and answered — a real run, not a mock-up.", width: 1600, height: 1020, authentic: true },
+      { src: `${H}/centers.webp`, alt: "Centre directory with list and interactive map side by side", caption: "Centre directory and map, side by side, with filters and geolocation.", width: 1600, height: 1000, authentic: true },
+      { src: `${H}/reserves.webp`, alt: "Blood reserve levels for eight blood groups", caption: "Blood reserves — eight groups, four severity levels, automatic critical banner.", width: 1600, height: 1000, authentic: true },
+      { src: `${H}/process.webp`, alt: "Step-by-step donation timeline", caption: "The donation itself, step by step, with timings — removing the last unknown.", width: 1600, height: 1000, authentic: true },
+      { src: `${H}/faq.webp`, alt: "Filterable FAQ accordion", caption: "Twelve questions, five filterable categories, animated accordion.", width: 1600, height: 1000, authentic: true },
+      { src: `${H}/mobile.webp`, alt: "HemoLink hero on a phone screen", caption: "The same hero on a phone — the layout is designed mobile-first.", width: 1179, height: 1980, authentic: true },
+    ],
+  },
+  {
     slug: "kronos-pi",
     name: "Kronos-PI",
     tagline: "Catching mule accounts before the cash-out, across rival payment operators.",
@@ -154,63 +211,6 @@ export const projects: Project[] = [
       { src: `${S}/answers-md.webp`, alt: "The generated answers.md file shown in the viewer", caption: "The generated answers.md — section markers let one question be rewritten in place.", width: 1600, height: 1000, authentic: true },
       { src: `${S}/dark.webp`, alt: "Sensai web interface in dark theme", caption: "Dark theme, with the quote-check and judge badges on each answer.", width: 1600, height: 1000, authentic: true },
       { src: `${S}/start.webp`, alt: "Sensai start screen with suggestion chips", caption: "Start screen: attach a PDF, or try the bundled demo document.", width: 1600, height: 1000, authentic: true },
-    ],
-  },
-  {
-    slug: "hemolink",
-    name: "HemoLink",
-    tagline: "Turning a first-time blood donor's three questions into three certainties.",
-    year: "2026",
-    categories: ["Web Development"],
-    summary:
-      "A reference landing experience for blood donation in Benin, built for the Figma-to-Code Challenge. It is designed so that a visitor who has never given blood leaves knowing whether they are eligible, where to go, and exactly what the experience will be like.",
-    problem:
-      "Most people who would be willing to donate blood never do, because the three things standing in the way — am I allowed, where do I go, what actually happens to me — are scattered, vague or intimidating. The brief was to remove all three doubts on a single page.",
-    solution:
-      "A single-page Next.js application structured as an emotional funnel that turns pragmatic: why it matters, who can donate, an interactive eligibility simulator, a step-by-step walkthrough of the donation itself, a searchable centre directory with an interactive map, live-styled blood reserves and a filterable FAQ. No backend — all data is local and static, as the brief required.",
-    features: [
-      { title: "Eligibility simulator", detail: "Five fields, Benin donation rules (18–65, ≥50 kg, 3 months for men / 4 for women), with three distinct result states." },
-      { title: "Cross-field validation", detail: "Age is checked against birth year with a contextual message, and every numeric field rejects non-numeric input on keypress, change and paste." },
-      { title: "Centre directory + map", detail: "Ten CNTS centres across Benin, list/map/split views, text search, city and donation-type filters, Leaflet markers with geolocation and a Benin fallback." },
-      { title: "Blood reserves", detail: "Eight blood groups with animated fill bars, a four-level colour code and an automatic banner when a group is critical." },
-      { title: "Filterable FAQ", detail: "Twelve questions across five categories with an animated accordion." },
-      { title: "Accessibility", detail: "Semantic landmarks, ARIA roles, full keyboard navigation, visible focus rings and WCAG AA contrast." },
-    ],
-    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Framer Motion", "Leaflet", "Lucide React", "Vitest", "Playwright", "axe-core"],
-    contribution: {
-      role: "Sole author",
-      commits: "67 of 67 commits (100%)",
-      points: [
-        "Designed and built every section, the design system and the component architecture from the Figma brief, in eight days.",
-        "Wrote the eligibility rules as a pure, unit-tested function kept entirely separate from the form UI.",
-        "Set up the quality gate: Vitest unit tests, Playwright smoke and axe-core accessibility tests, a Lighthouse budget and a GitHub Actions CI workflow.",
-      ],
-    },
-    learned: [
-      "Merging two sections because they are one continuous experience for the user, rather than keeping them apart because the brief listed them separately.",
-      "Defensive input handling is a design problem as much as a validation problem — the best error message explains the inconsistency back to the user in their own numbers.",
-      "Keeping pure domain logic out of components makes the interesting part trivially testable.",
-    ],
-    metrics: [
-      { label: "Production build", value: "Passing", note: "verified locally" },
-      { label: "Centres mapped", value: "10 across Benin" },
-      { label: "Backend services", value: "None required" },
-    ],
-    disclosure:
-      "Built solo for the Figma-to-Code Challenge, Edition 4. The centre data is illustrative demonstration data, as the brief specified, and the site carries a medical disclaimer. The map tiles are blank in the directory screenshot only because this capture environment blocks OpenStreetMap — the markers and the map itself are live.",
-    repo: "https://github.com/ahoussinoupacome123-lang/FIGMA_TO_CODE_CHALLENGE",
-    /** Verified reachable: HTTP 200, serves the real HemoLink app. */
-    demo: "https://figma-to-code-challenge-web.vercel.app/",
-    cover: `${H}/hero.webp`,
-    accent: "#FB7185",
-    shots: [
-      { src: `${H}/hero.webp`, alt: "HemoLink hero reading 'Chaque Goutte Compte'", caption: "Hero — a live urgency indicator and the two things a visitor actually needs to do.", width: 1600, height: 1000, authentic: true },
-      { src: `${H}/eligibility.webp`, alt: "Eligibility simulator filled in and returning an eligible result", caption: "The eligibility simulator, filled in and answered — a real run, not a mock-up.", width: 1600, height: 1020, authentic: true },
-      { src: `${H}/centers.webp`, alt: "Centre directory with list and interactive map side by side", caption: "Centre directory and map, side by side, with filters and geolocation.", width: 1600, height: 1000, authentic: true },
-      { src: `${H}/reserves.webp`, alt: "Blood reserve levels for eight blood groups", caption: "Blood reserves — eight groups, four severity levels, automatic critical banner.", width: 1600, height: 1000, authentic: true },
-      { src: `${H}/process.webp`, alt: "Step-by-step donation timeline", caption: "The donation itself, step by step, with timings — removing the last unknown.", width: 1600, height: 1000, authentic: true },
-      { src: `${H}/faq.webp`, alt: "Filterable FAQ accordion", caption: "Twelve questions, five filterable categories, animated accordion.", width: 1600, height: 1000, authentic: true },
-      { src: `${H}/mobile.webp`, alt: "HemoLink hero on a phone screen", caption: "The same hero on a phone — the layout is designed mobile-first.", width: 1179, height: 1980, authentic: true },
     ],
   },
 ];

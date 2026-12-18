@@ -106,12 +106,12 @@ export const certificates: Certificate[] = [
 
 export const lookingFor = [
   {
-    title: "Software Engineering Internships",
-    detail: "A team where I can contribute to a real codebase and be reviewed properly.",
+    title: "Junior Front-End & Full-Stack Roles",
+    detail: "Product work in React, Next.js and TypeScript, with real users at the end of it.",
   },
   {
-    title: "Frontend & Full-Stack Development",
-    detail: "Product work in React, Next.js and TypeScript, with real users at the end of it.",
+    title: "Software Engineering Internships",
+    detail: "A team where I can contribute to a real codebase and be reviewed properly.",
   },
   {
     title: "AI Engineering Opportunities",

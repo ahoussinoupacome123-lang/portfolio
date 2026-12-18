@@ -11,7 +11,7 @@ export const site = {
   headline: "Building thoughtful software. Exploring the possibilities of AI.",
   intro:
     "I'm a Computer Science student at EPITECH Benin passionate about software engineering, web development, and artificial intelligence. I enjoy turning ideas into practical digital experiences and continuously challenging myself through real-world projects.",
-  availability: "Open to Internship Opportunities",
+  availability: "Open to Junior Front-End Roles & Internships",
   location: "Cotonou, Benin",
   locale: "en",
 
